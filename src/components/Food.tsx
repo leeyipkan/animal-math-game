@@ -1,7 +1,23 @@
 import { motion } from 'framer-motion';
 
-export const Food = ({ type, onFeed }: { type: string, onFeed: () => void }) => {
-  const emoji = type === 'banana' ? '🍌' : type === 'bone' ? '🦴' : '🐟';
+export type FoodType = 'banana' | 'bone' | 'fish';
+
+interface FoodProps {
+  type: FoodType;
+  onFeed: () => void;
+}
+
+const COLLISION_THRESHOLD_Y = 150;
+
+export const Food = ({ type, onFeed }: FoodProps) => {
+  const emojiData = {
+    banana: { char: '🍌', label: '香蕉' },
+    bone: { char: '🦴', label: '骨头' },
+    fish: { char: '🐟', label: '小鱼' },
+  };
+
+  const { char, label } = emojiData[type] || emojiData.banana;
+
   return (
     <motion.div
       drag
@@ -9,17 +25,19 @@ export const Food = ({ type, onFeed }: { type: string, onFeed: () => void }) => 
       dragElastic={1}
       onDragEnd={(_, info) => {
         // Simple hit detection logic: if dragged near center (where animal is)
-        // Adjust these numbers based on layout
+        // We use window.innerHeight / 2 as the assumed vertical center of the animal.
         const animalY = window.innerHeight / 2;
-        if (Math.abs(info.point.y - animalY) < 150) {
+        if (Math.abs(info.point.y - animalY) < COLLISION_THRESHOLD_Y) {
            onFeed();
         }
       }}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9, cursor: 'grabbing' }}
       style={{ fontSize: '60px', cursor: 'grab', display: 'inline-block' }}
+      role="img"
+      aria-label={label}
     >
-      {emoji}
+      {char}
     </motion.div>
   );
 };
