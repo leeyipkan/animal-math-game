@@ -1,0 +1,17 @@
+:root {
+  --bg-color: #e0f7fa;
+  --text-color: #333;
+}
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background-color: var(--bg-color);
+  overflow: hidden;
+  touch-action: none;
+}
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
