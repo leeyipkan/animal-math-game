@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 
-export type AnimalType = 'monkey' | 'dog' | 'cat';
+export type AnimalType = 'monkey' | 'dog' | 'cat' | 'rabbit' | 'bear' | 'panda';
 
 interface AnimalProps {
   type: AnimalType;
@@ -9,9 +9,12 @@ interface AnimalProps {
 
 export const Animal = ({ type, isHappy }: AnimalProps) => {
   const emojiData = {
-    monkey: { char: '🐒', label: '猴子' },
-    dog: { char: '🐶', label: '小狗' },
-    cat: { char: '🐱', label: '小猫' },
+    monkey: { char: '🐒', label: '馬騮' },
+    dog: { char: '🐶', label: '狗狗' },
+    cat: { char: '🐱', label: '貓貓' },
+    rabbit: { char: '🐰', label: '兔仔' },
+    bear: { char: '🐻', label: '熊仔' },
+    panda: { char: '🐼', label: '熊貓' },
   };
 
   const { char, label } = emojiData[type] || emojiData.monkey;

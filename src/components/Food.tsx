@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 
-export type FoodType = 'banana' | 'bone' | 'fish';
+export type FoodType = 'banana' | 'bone' | 'fish' | 'carrot' | 'honey' | 'bamboo';
 
 interface FoodProps {
   type: FoodType;
@@ -12,8 +12,11 @@ const COLLISION_THRESHOLD_Y = 150;
 export const Food = ({ type, onFeed }: FoodProps) => {
   const emojiData = {
     banana: { char: '🍌', label: '香蕉' },
-    bone: { char: '🦴', label: '骨头' },
-    fish: { char: '🐟', label: '小鱼' },
+    bone: { char: '🦴', label: '骨頭' },
+    fish: { char: '🐟', label: '魚仔' },
+    carrot: { char: '🥕', label: '紅蘿蔔' },
+    honey: { char: '🍯', label: '蜜糖' },
+    bamboo: { char: '🎋', label: '竹' },
   };
 
   const { char, label } = emojiData[type] || emojiData.banana;
